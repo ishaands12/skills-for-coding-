@@ -65,20 +65,22 @@ ruflo mcp start   # start MCP server for Claude Code integration
 Copy hooks into `~/.claude/hooks/`:
 
 ```bash
-cp hooks/*.js ~/.claude/hooks/
-cp hooks/auto-ralph.sh ~/.claude/hooks/
-chmod +x ~/.claude/hooks/auto-ralph.sh
+cp hooks/*.sh ~/.claude/hooks/
+chmod +x ~/.claude/hooks/*.sh
+```
+
+The GSD hooks (`gsd-*.js`) are no longer copied from this repo. The GSD installer
+puts the current versions in place:
+
+```bash
+npx get-shit-done-cc@latest --claude --global
 ```
 
 **What each hook does:**
 
 | Hook | Event | Purpose |
 |------|-------|---------|
-| `gsd-check-update.js` | SessionStart | Checks npm for GSD updates silently |
-| `gsd-prompt-guard.js` | PreToolUse (Write/Edit) | Validates file writes against the plan |
-| `gsd-context-monitor.js` | PostToolUse | Tracks context usage, warns before limits |
-| `gsd-statusline.js` | StatusLine | Shows GSD phase/status in Claude's status bar |
-| `gsd-workflow-guard.js` | PreToolUse | Additional workflow safety checks |
+| `gsd-*.js` (from the GSD installer) | several | Update check, prompt guard, context monitor, status line |
 | `auto-ralph.sh` | UserPromptSubmit | Auto-triggers Ralph Loop when `--loop` is in prompt |
 
 ---
@@ -126,9 +128,6 @@ Self-referential iteration loop — Claude keeps working until done.
 ```bash
 claude plugins install ralph-loop
 ```
-
-Or copy from `plugins/ralph-loop/` in this repo into:
-`~/.claude/plugins/cache/claude-plugins-official/ralph-loop/`
 
 **Auto-trigger usage** (via `auto-ralph.sh` hook):
 ```

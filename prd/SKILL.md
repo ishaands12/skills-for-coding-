@@ -1,3 +1,9 @@
+---
+name: prd
+description: |
+  Product Requirements Document generator. Creates detailed, actionable PRDs with clarifying questions, user stories, functional requirements, acceptance criteria, and scope boundaries suitable for implementation.
+---
+
 # PRD Generator
 
 Create detailed Product Requirements Documents that are clear, actionable, and suitable for implementation.

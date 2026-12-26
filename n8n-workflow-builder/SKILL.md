@@ -1,6 +1,7 @@
 ---
 name: n8n-workflow-builder
-description: End-to-end n8n workflow builder. Use this skill whenever the user wants to create, build, automate, or set up an n8n workflow — even if they just describe an automation goal without mentioning n8n directly (e.g., "automate my Slack notifications", "send emails when a form is submitted", "sync data between two apps", "schedule a daily report"). This skill orchestrates the full lifecycle: interviewing the user, picking the right pattern, discovering nodes via n8n-mcp MCP tools, creating and editing the workflow, writing expressions, validating, testing, and activating. Trigger whenever the user mentions n8n, automation workflows, connecting apps, or building any kind of automated pipeline. Always use this skill rather than improvising — it prevents the common mistakes that break n8n workflows.
+description: |
+  End-to-end n8n workflow builder. Use this skill whenever the user wants to create, build, automate, or set up an n8n workflow — even if they just describe an automation goal without mentioning n8n directly (e.g., "automate my Slack notifications", "send emails when a form is submitted", "sync data between two apps", "schedule a daily report"). This skill orchestrates the full lifecycle: interviewing the user, picking the right pattern, discovering nodes via n8n-mcp MCP tools, creating and editing the workflow, writing expressions, validating, testing, and activating. Trigger whenever the user mentions n8n, automation workflows, connecting apps, or building any kind of automated pipeline. Always use this skill rather than improvising — it prevents the common mistakes that break n8n workflows.
 ---
 
 # n8n Workflow Builder

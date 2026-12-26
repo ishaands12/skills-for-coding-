@@ -1,3 +1,9 @@
+---
+name: ai-agents-exam-builder
+description: |
+  Complete AI agents exam project builder. Takes a case study and delivers a full, runnable LangChain AI Agents project with problem analysis, architecture design, code implementation, and Streamlit app — all exam-ready.
+---
+
 # Skill: AI Agents Exam Project Builder
 
 ## Role & Purpose

@@ -1,6 +1,7 @@
 ---
 name: claude-auditor
-description: Structured audit of Claude/AI usage across 3 dimensions — prompt quality, codebase AI integration, and project AI scaffolding. Checklist evaluation runs via local qwen model to save Claude tokens. Trigger phrases: "audit my claude usage", "run a claude audit", "audit this project", "audit my prompts", "ai audit", "run an audit".
+description: |
+  Structured audit of Claude/AI usage across 3 dimensions — prompt quality, codebase AI integration, and project AI scaffolding. Checklist evaluation runs via local qwen model to save Claude tokens. Trigger phrases: "audit my claude usage", "run a claude audit", "audit this project", "audit my prompts", "ai audit", "run an audit".
 ---
 
 # Claude Auditor Skill
@@ -8,6 +9,20 @@ description: Structured audit of Claude/AI usage across 3 dimensions — prompt 
 Run a structured audit of how Claude and AI are used in the current working directory. Covers 3 dimensions: prompt quality, codebase AI integration, and project AI scaffolding.
 
 **Division of labour:** You (Claude) collect content, write temp files, invoke qwen, and synthesise the final report. qwen runs the checklists. If qwen output is garbled on an item, use your own judgment and note it.
+
+**CRITICAL COMPLIANCE RULE: YOU MUST NOT evaluate checklist items yourself. Do not reason through P1–P9, C1–C12, or S1–S8 in your own words. Your only job for Steps 2–3 is to run the Bash commands and report qwen's output verbatim. Any self-evaluation of checklist items is a skill violation.**
+
+---
+
+## Step 0 — Verify qwen is reachable (MANDATORY FIRST ACTION)
+
+Run this before reading any files:
+
+```bash
+ollama ps
+```
+
+If qwen2.5-coder:7b is not listed as running, run `ollama serve` in background and `ollama pull qwen2.5-coder:7b` if needed. Do not proceed to Step 1 until qwen is confirmed reachable.
 
 ---
 
@@ -37,13 +52,15 @@ If a category has no relevant files, skip that audit and say so.
 
 ## Step 2 — Run Audits via qwen
 
-Write content + checklist to a temp file, pipe to qwen. Run sequentially.
+Write content + checklist to a temp file, then run each audit through qwen. Run sequentially. Use this exact invocation (avoids terminal escape sequences):
 
 ```bash
-cat /tmp/claude_audit_[1|2|3].txt | ollama run qwen2.5-coder:7b
+ollama run qwen2.5-coder:7b "$(cat /tmp/claude_audit_[1|2|3].txt)" 2>/dev/null | cat
 ```
 
 If content exceeds ~500 lines, summarise or excerpt first — pass qwen what's relevant, not everything.
+
+**YOU MUST run all three Bash commands before synthesising the report. Do not skip any audit or substitute your own evaluation.**
 
 ---
 

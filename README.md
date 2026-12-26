@@ -16,12 +16,12 @@ Built by **Ishaan Bansal** — Data Science & AI undergrad at Masters' Union ('2
 |---|---|---|
 | **Architecture reviews** | Scalability, API design, DB schema, service boundary analysis for new and existing systems | `architect-review`, `webapp-testing` |
 | **Production readiness** | 48-point audit across speed, UI polish, security, scalability and reliability, with a staged order for closing the gaps | `scale-guide` |
-| **Project scaffolding** | Opinionated bootstrapping with phase-based planning, roadmaps, and execution tracking | `new-project`, `gsd`, `gsd-commands`, `gsd-agents` |
-| **n8n automation** | Build, validate, and optimize n8n workflows end-to-end — nodes, expressions, code, and patterns | `n8n-workflow-builder`, `n8n-workflow-patterns`, `n8n-validation-expert`, `n8n-node-configuration`, `n8n-expression-syntax`, `n8n-code-javascript`, `n8n-code-python`, `n8n-mcp-tools-expert` |
+| **Project scaffolding** | Opinionated bootstrapping with phase-based planning, roadmaps, and execution tracking | `new-project`, `gsd` (commands and agents come from the GSD installer) |
+| **n8n automation** | Build, validate, and optimize n8n workflows end-to-end — nodes, expressions, code, and patterns | `n8n-workflow-builder`, `n8n-workflow-patterns`, `n8n-validation-expert`, `n8n-node-configuration`, `n8n-expression-syntax`, `n8n-code-javascript`, `n8n-code-python`, `n8n-code-tool`, `n8n-mcp-tools-expert`, `n8n-agents`, `n8n-subworkflows`, `n8n-error-handling`, `n8n-binary-and-data`, `n8n-multi-instance`, `n8n-self-hosting`, `using-n8n-mcp-skills` |
 | **Product & docs** | PRDs, internal comms, escalation briefs, market research, and doc co-authoring | `prd`, `internal-comms`, `market-research-reports`, `doc-coauthoring`, `escalation` |
-| **Design & UX** | UI components, canvas art, Figma MCP integration, diagrams, web artifacts | `frontend-design`, `canvas-design`, `figma`, `web-artifacts-builder`, `excalidraw-diagram-generator`, `theme-factory` |
+| **Design & UX** | UI components, canvas art, diagrams, web artifacts | `frontend-design`, `canvas-design`, `web-artifacts-builder`, `excalidraw-diagram-generator`, `theme-factory` |
 | **File & data handling** | Reliable processing of PDFs, Word docs, slide decks, and spreadsheets | `pdf`, `docx`, `pptx`, `xlsx` |
-| **Plugins & agents** | Curated external MCPs, official plugins, and agent behavior configuration | `official-plugins`, `external-plugins`, `gsd-agents`, `AGENTS.md` |
+| **Agents & Claude API** | Agent behavior configuration and building on the Claude API | `AGENTS.md`, `claude-api`, `hooks`, `ccnotify` |
 | **Dev utilities** | Self-healing on errors, skill creation, MCP server building, web scraping | `self-anneal`, `skill-creator`, `mcp-builder`, `firecrawl-scraper` |
 | **Brand & content** | Brand voice enforcement, visual brand guidelines, generative art, Slack assets | `brand-voice`, `brand-guidelines`, `algorithmic-art`, `slack-gif-creator` |
 
@@ -148,8 +148,6 @@ skills-for-coding-/
 ├── webapp-testing/               # Frontend & integration testing workflows
 ├── new-project/                  # 3-layer project scaffolding
 ├── gsd/                          # GSD system: spec-driven phase execution
-├── gsd-commands/                 # Slash commands for GSD workflow
-├── gsd-agents/                   # Specialist sub-agents (planner, executor, verifier, debugger)
 │
 ├── # ── AUTOMATION ─────────────────────────────────────────────────────
 ├── n8n-workflow-builder/         # End-to-end n8n workflow creation
@@ -160,6 +158,8 @@ skills-for-coding-/
 ├── n8n-code-javascript/          # JavaScript in n8n Code nodes
 ├── n8n-code-python/              # Python in n8n Code nodes
 ├── n8n-mcp-tools-expert/         # Guide for n8n-mcp MCP tools
+├── n8n-agents/ n8n-subworkflows/ n8n-error-handling/ n8n-code-tool/
+├── n8n-binary-and-data/ n8n-multi-instance/ n8n-self-hosting/ using-n8n-mcp-skills/
 │
 ├── # ── PRODUCT & DOCS ──────────────────────────────────────────────────
 ├── prd/                          # Product Requirement Documents
@@ -171,7 +171,6 @@ skills-for-coding-/
 ├── # ── DESIGN & UX ─────────────────────────────────────────────────────
 ├── frontend-design/              # Production-grade React/HTML/CSS components
 ├── canvas-design/                # Static visual design in PNG/PDF
-├── figma/                        # Figma MCP integration — extract design tokens + assets
 ├── web-artifacts-builder/        # Multi-component HTML artifacts
 ├── excalidraw-diagram-generator/ # Flowcharts, architecture diagrams, mind maps
 ├── theme-factory/                # Apply design systems to any artifact
@@ -182,9 +181,10 @@ skills-for-coding-/
 ├── pptx/                         # PowerPoint presentation workflows
 ├── xlsx/                         # Excel/CSV creation, formula handling, analysis
 │
-├── # ── PLUGINS & AGENTS ────────────────────────────────────────────────
-├── official-plugins/             # Curated official Claude Code plugins
-├── external-plugins/             # Third-party MCP integrations (Supabase, Linear, GitHub…)
+├── # ── AGENTS & API ────────────────────────────────────────────────────
+├── claude-api/                   # Building on the Claude API and SDKs
+├── hooks/                        # Prompt-triggered hooks (loop, swarm, compress)
+├── ccnotify/                     # Desktop notifications when Claude finishes
 ├── mcp-builder/                  # Guide for building custom MCP servers
 │
 ├── # ── UTILITIES ───────────────────────────────────────────────────────
@@ -224,6 +224,21 @@ This repo evolves with real projects, not hypothetical ones. Planned additions:
 - [ ] **CLI wrapper** — `npx run-skill <skill-name>` to invoke any skill from the terminal
 - [ ] **n8n template library** — importable `.json` workflow templates for common automations
 - [ ] **Per-folder mini-READMEs** — usage docs and example outputs for flagship skills
+
+---
+
+## Sources and licences
+
+Not everything here is written from scratch. Copies are refreshed from upstream; last sync 26 Dec 2026.
+
+| Skills | Source | Licence |
+|---|---|---|
+| `pdf`, `docx`, `pptx`, `xlsx`, `skill-creator`, `mcp-builder`, `claude-api`, `frontend-design`, `canvas-design`, `algorithmic-art`, `brand-guidelines`, `doc-coauthoring`, `internal-comms`, `slack-gif-creator`, `theme-factory`, `web-artifacts-builder`, `webapp-testing`, `academy-guide`, `discernment-nudge` | [anthropics/skills](https://github.com/anthropics/skills) | Apache 2.0 (see each folder's `LICENSE.txt`) |
+| `n8n-*` (except `n8n-workflow-builder`), `using-n8n-mcp-skills` | [czlonkowski/n8n-skills](https://github.com/czlonkowski/n8n-skills) | MIT |
+| GSD commands, agents and hooks | install with `npx get-shit-done-cc@latest` | not copied here |
+| Official and third-party Claude Code plugins | install from the Claude Code plugin marketplace (`/plugin`) | not copied here |
+
+Everything else is my own.
 
 ---
 

@@ -1,3 +1,9 @@
+---
+name: market-research-reports
+description: |
+  Professional market research report generator. Creates 50+ page reports modeled after McKinsey and BCG with Porter's Five Forces, PESTLE analysis, SWOT, market sizing, competitive analysis, and strategic recommendations with visual content integration.
+---
+
 # Market Research Reports Skill Overview
 
 This comprehensive skill generates professional 50+ page market research reports modeled after top consulting firms like McKinsey and BCG. Here are the key aspects:
