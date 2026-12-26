@@ -15,6 +15,7 @@ Built by **Ishaan Bansal** — Data Science & AI undergrad at Masters' Union ('2
 | Capability | What it does | Key folders |
 |---|---|---|
 | **Architecture reviews** | Scalability, API design, DB schema, service boundary analysis for new and existing systems | `architect-review`, `webapp-testing` |
+| **Production readiness** | 48-point audit across speed, UI polish, security, scalability and reliability, with a staged order for closing the gaps | `scale-guide` |
 | **Project scaffolding** | Opinionated bootstrapping with phase-based planning, roadmaps, and execution tracking | `new-project`, `gsd`, `gsd-commands`, `gsd-agents` |
 | **n8n automation** | Build, validate, and optimize n8n workflows end-to-end — nodes, expressions, code, and patterns | `n8n-workflow-builder`, `n8n-workflow-patterns`, `n8n-validation-expert`, `n8n-node-configuration`, `n8n-expression-syntax`, `n8n-code-javascript`, `n8n-code-python`, `n8n-mcp-tools-expert` |
 | **Product & docs** | PRDs, internal comms, escalation briefs, market research, and doc co-authoring | `prd`, `internal-comms`, `market-research-reports`, `doc-coauthoring`, `escalation` |
@@ -143,6 +144,7 @@ skills-for-coding-/
 │
 ├── # ── ENGINEERING ────────────────────────────────────────────────────
 ├── architect-review/             # Scalability, API, DB, service boundary reviews
+├── scale-guide/                  # 48-point production-readiness audit
 ├── webapp-testing/               # Frontend & integration testing workflows
 ├── new-project/                  # 3-layer project scaffolding
 ├── gsd/                          # GSD system: spec-driven phase execution
